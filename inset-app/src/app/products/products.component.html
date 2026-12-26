@@ -1,0 +1,122 @@
+<div class="container mt-3">
+  <div class="card shadow-sm mb-3">
+    <div class="card-header bg-success text-white">
+      <h3 class="mb-0"><i class="bi bi-plus-circle"></i> Ajouter un produit</h3>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="handleAddProduct()" class="row g-3 align-items-end">
+        <div class="col-md-5">
+          <label class="form-label" for="productName">Nom</label>
+          <input
+            id="productName"
+            type="text"
+            class="form-control"
+            name="name"
+            [(ngModel)]="newProduct.name"
+            placeholder="Nom du produit"
+            required>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="productPrice">Prix</label>
+          <input
+            id="productPrice"
+            type="number"
+            min="0"
+            step="0.01"
+            class="form-control"
+            name="price"
+            [(ngModel)]="newProduct.price"
+            required>
+        </div>
+        <div class="col-md-2">
+          <div class="form-check mt-4">
+            <input
+              id="productSelected"
+              class="form-check-input"
+              type="checkbox"
+              name="selected"
+              [(ngModel)]="newProduct.selected">
+            <label class="form-check-label" for="productSelected">Sélectionné</label>
+          </div>
+        </div>
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-success w-100">
+            <i class="bi bi-save"></i> Enregistrer
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h3 class="mb-0">Liste des Produits</h3>
+    </div>
+    <div class="card-body">
+      <div class="input-group mb-3">
+        <span class="input-group-text"><i class="bi bi-search"></i></span>
+        <input
+          type="text"
+          class="form-control"
+          name="keyword"
+          [(ngModel)]="keyword"
+          placeholder="Rechercher un produit par nom...">
+      </div>
+
+      @if (errorMessage) {
+        <div class="alert alert-danger">{{ errorMessage }}</div>
+      }
+
+      @if (products) {
+        @if (filteredProducts.length > 0) {
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Prix</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (p of filteredProducts; track p.id) {
+                <tr>
+                  <td>{{ p.id }}</td>
+                  <td>{{ p.name }}</td>
+                  <td>{{ p.price | currency:'EUR' }}</td>
+                  <td>
+                    @if (p.selected) {
+                      <span
+                        class="badge bg-success-subtle text-success border border-success status-badge"
+                        (click)="handleToggleSelected(p)"
+                        title="Cliquer pour basculer le statut">
+                        <i class="bi bi-check-circle-fill"></i> Sélectionné
+                      </span>
+                    } @else {
+                      <span
+                        class="badge bg-secondary-subtle text-secondary border status-badge"
+                        (click)="handleToggleSelected(p)"
+                        title="Cliquer pour basculer le statut">
+                        <i class="bi bi-circle"></i> Non sélectionné
+                      </span>
+                    }
+                  </td>
+                  <td>
+                    <button (click)="handleDelete(p)" class="btn btn-outline-danger btn-sm">
+                      <i class="bi bi-trash"></i> Supprimer
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        } @else {
+          <div class="alert alert-warning mb-0">Aucun produit ne correspond à la recherche.</div>
+        }
+      } @else {
+        <div class="alert alert-info">Chargement du catalogue en cours...</div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+# Dependencies and build output
+**/node_modules/
+**/dist/
+**/target/
+**/.angular/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# System
+.DS_Store
+Thumbs.db
